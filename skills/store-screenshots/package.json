@@ -1,0 +1,12 @@
+{
+  "name": "store-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Frames app screenshots for the App Store and Google Play.",
+  "scripts": {
+    "frame": "node scripts/frame.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

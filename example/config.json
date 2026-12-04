@@ -1,0 +1,36 @@
+{
+  "input": "screenshots",
+  "output": "output",
+  "stores": ["appstore", "play"],
+  "style": {
+    "background": "#eceff3",
+    "titleColor": "#15191e",
+    "subtitleColor": "#5c636d",
+    "titleFont": "../skills/store-screenshots/fonts/Geist-Bold.ttf",
+    "subtitleFont": "../skills/store-screenshots/fonts/Geist-Regular.ttf",
+    "statusBarFont": "../skills/store-screenshots/fonts/Geist-SemiBold.ttf"
+  },
+  "screenshots": [
+    {
+      "file": "1-quick-calc.png",
+      "title": "Edad gestacional\ny FPP en segundos",
+      "subtitle": "Por FUM o por ecografía, con aviso de discordancia."
+    },
+    {
+      "file": "2-patient.png",
+      "title": "Cada paciente,\ncon su EG al día",
+      "subtitle": "Fechas clave del control prenatal en una ficha."
+    },
+    {
+      "file": "3-patients.png",
+      "title": "Todas tus pacientes\nen un solo lugar",
+      "subtitle": "Buscalas por nombre, ordenadas por última consulta."
+    },
+    {
+      "file": "4-new-patient.png",
+      "title": "Cargá una paciente\nen un minuto",
+      "subtitle": "Sin cuenta ni conexión. Todo queda cifrado en tu iPhone.",
+      "play": { "subtitle": "Sin cuenta ni conexión. Todo queda cifrado en tu teléfono." }
+    }
+  ]
+}
