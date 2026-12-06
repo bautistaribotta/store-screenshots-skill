@@ -10,6 +10,8 @@ y la captura real dentro de un marco de teléfono limpio y minimalista.
 
 ![Ejemplo para Google Play](docs/preview-play.png)
 
+![Ejemplo de gráfico de funciones para Google Play](example/output/play/feature-graphic.png)
+
 *Ejemplo: [GestoApp](https://gestoapp-gestograma-digital.github.io/gestoapp/), un gestograma
 digital para obstetricia. Las capturas originales y la configuración están en
 [`example/`](example).*
@@ -19,10 +21,18 @@ digital para obstetricia. Las capturas originales y la configuración están en
 - **App Store**: 1320 × 2868 (iPhone de 6,9"), con la isla dinámica y la barra de estado de iOS.
 - **Google Play**: 1080 × 1920 (9:16, el tamaño que Play pide para sus recomendaciones con
   capturas grandes), con la cámara perforada en lugar del aspecto de iPhone.
+- **Gráfico de funciones de Google Play** (*feature graphic*): 1024 × 500, el banner que Play
+  exige para publicar, con el mismo estilo.
+- **Varios idiomas** desde una sola configuración, con los textos y, si las tenés, las capturas
+  de cada idioma. Puede escribir las carpetas de fastlane (`fastlane deliver` /
+  `fastlane supply`) para subir las imágenes desde la terminal.
 - Guarda PNG de 24 bits sin canal alfa, que aceptan las dos tiendas.
 - Dibuja la barra de estado (9:41, señal, wifi y batería) en las capturas que no la tienen, como
   las de la versión web, o deja la que ya traen.
-- Si un título no entra, lo achica en vez de cortarlo.
+- Si un título no entra, lo achica en vez de cortarlo, y avisa.
+- Revisa la configuración antes de dibujar: títulos o capturas que faltan, claves mal escritas,
+  contraste del texto, una barra de estado que no se lee, capturas muy chicas o con forma rara,
+  y los límites de cada tienda. `--check` hace solo eso.
 
 El marco, la sombra y la disposición son fijos. **La fuente, los colores y los textos los elegís
 vos**: el skill le indica al agente que los recomiende (la fuente y la paleta de tu app, o Geist
@@ -53,6 +63,7 @@ tiendas, va a escribir la configuración y va a generar las imágenes.
 También lo podés correr a mano:
 
 ```bash
+node skills/store-screenshots/scripts/frame.mjs example/config.json --check
 node skills/store-screenshots/scripts/frame.mjs example/config.json
 node skills/store-screenshots/scripts/frame.mjs example/config.json --only play
 node skills/store-screenshots/scripts/frame.mjs example/config.json --only 1-quick-calc.png --out /tmp/prueba

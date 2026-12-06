@@ -32,5 +32,10 @@
       "subtitle": "Sin cuenta ni conexión. Todo queda cifrado en tu iPhone.",
       "play": { "subtitle": "Sin cuenta ni conexión. Todo queda cifrado en tu teléfono." }
     }
-  ]
+  ],
+  "featureGraphic": {
+    "title": "Edad gestacional\ny FPP en segundos",
+    "subtitle": "Tus pacientes, siempre en tu teléfono.",
+    "screenshot": "1-quick-calc.png"
+  }
 }

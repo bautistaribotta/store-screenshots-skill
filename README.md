@@ -10,6 +10,8 @@ screenshot inside a clean, minimal phone frame.
 
 ![Google Play example](docs/preview-play.png)
 
+![Google Play feature graphic example](example/output/play/feature-graphic.png)
+
 *Example: [GestoApp](https://gestoapp-gestograma-digital.github.io/gestoapp/), a gestational
 age calculator for obstetrics (in Spanish). The source screenshots and config are in
 [`example/`](example).*
@@ -19,10 +21,18 @@ age calculator for obstetrics (in Spanish). The source screenshots and config ar
 - **App Store**: 1320 × 2868 (6.9" iPhone), with the Dynamic Island and an iOS status bar.
 - **Google Play**: 1080 × 1920 (9:16, the size Play needs for its large-format
   recommendations), with a punch-hole camera instead of an iPhone look.
+- **Google Play feature graphic**: 1024 × 500, the banner Play requires to publish, with the
+  same style.
+- **Several languages** from one config, with the copy and, if you have them, the screenshots
+  of each language. It can write fastlane's folders (`fastlane deliver` / `fastlane supply`)
+  so the images upload from the command line.
 - Writes 24-bit PNGs with no alpha channel, which both stores accept.
 - Draws the status bar (9:41, signal, Wi-Fi, battery) for screenshots that don't have one, such
   as web builds, or keeps the one your screenshots already have.
-- Shrinks a headline that doesn't fit instead of cutting it.
+- Shrinks a headline that doesn't fit instead of cutting it, and says so.
+- Checks the config before drawing anything: missing titles or screenshots, typos in keys,
+  text contrast, a status bar that can't be read, screenshots too small or the wrong shape,
+  and the stores' limits. `--check` runs only that.
 
 The frame, shadow and layout are fixed. **Fonts, colours and copy are yours**: the skill tells
 the agent to recommend them (your app's own font and palette, or Geist and a light grey) and
@@ -53,6 +63,7 @@ a config and generate the images.
 You can also run it yourself:
 
 ```bash
+node skills/store-screenshots/scripts/frame.mjs example/config.json --check
 node skills/store-screenshots/scripts/frame.mjs example/config.json
 node skills/store-screenshots/scripts/frame.mjs example/config.json --only play
 node skills/store-screenshots/scripts/frame.mjs example/config.json --only 1-quick-calc.png --out /tmp/preview
